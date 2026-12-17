@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone QR Code 掃描測試</title>
+  <!-- 引入完整的 html5-qrcode 函式庫 -->
+  <script src="https://unpkg.com"></script>
+</head>
+<body style="text-align: center; padding: 20px;">
+
+  <button id="start-btn" style="padding: 12px 24px; font-size: 16px;">開啟鏡頭掃描</button>
+  <div id="reader" style="width: 100%; max-width: 400px; margin: 20px auto;"></div>
+
+  <script>
+    const html5QrCode = new Html5Qrcode("reader");
+
+    // iPhone 建議由使用者點擊按鈕後再啟動鏡頭
+    document.getElementById("start-btn").addEventListener("click", () => {
+      html5QrCode.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: { width: 250, height: 250 } },
+        (decodedText) => {
+          alert(`掃描成功：${decodedText}`);
+          html5QrCode.stop();
+        },
+        (errorMessage) => { /* 忽略掃描過程中的未偵測訊息 */ }
+      ).catch((err) => {
+        alert("無法開啟鏡頭，請確認是否為 HTTPS 環境並已授權相機：" + err);
+      });
+    });
+  </script>
+</body>
+</html>
